@@ -1,0 +1,13 @@
+{
+    "versions": [
+        {
+            "version": "1",
+            "file": "intervals_v1_2026.json",
+            "valid_from": "2026-03-15",
+            "valid_to": null,
+            "description": "Начальная версия"
+        }
+    ],
+    "active_version": "1",
+    "last_updated": "2026-04-09"
+}

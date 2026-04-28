@@ -1,0 +1,7 @@
+numpy>=1.20.0
+xarray>=2022.0.0
+netCDF4>=1.5.0
+tqdm>=4.0.0
+pandas>=1.0.0
+matplotlib>=3.0.0  # для визуализации
+h5netcdf>=0.8.0    # для NetCDF
