@@ -1,0 +1,342 @@
+📚 Документация пакета stellar_calibration
+Версия: 1.0
+Дата: 2026-05-12
+Автор: Radiometer_3_18 Team
+Назначение: Обработка радиоастрономических наблюдений точечных источников (3C84, 3C273) для определения ширины диаграммы направленности (FWHM) и антенной температуры.
+
+📁 Структура пакета
+text
+processing_and_visualization/               # общий пакет обработки и визуализации
+│
+├── visualisation/                          # подпакет для базовой обработки данных
+│   ├── calibrated_loader.py               # загрузка калиброванных данных
+│   ├── frequency_calculator.py            # расчёт частотных сеток
+│   └── resolution_reduser.py              # усреднение по времени и частоте
+│
+└── calibration/                           # подпакет для калибровочных задач
+    │
+    └── stellar_calibration/               # ⭐ НАШ ПАКЕТ
+        │
+        ├── stellar_signal_finding.py      # основной скрипт обработки
+        ├── results_writer.py              # сохранение результатов
+        ├── results_reader.py              # поиск и загрузка результатов
+        ├── results_plotter.py             # построение графиков
+        ├── interactive_plotter.py         # интерактивный режим
+        │
+        └── results/                       # директория с результатами (создаётся автоматически)
+            ├── index.db                   # SQLite база метаданных
+            ├── data/                      # CSV файлы с данными
+            └── plots/                     # сохранённые графики
+🚀 Быстрый старт
+1. Обработка наблюдений
+python
+from stellar_signal_finding import *
+# Запуск основного скрипта (настройки внутри __main__)
+2. Интерактивное построение графиков
+bash
+python interactive_plotter.py
+3. Программная загрузка результатов
+python
+from results_reader import find_records, load_record
+
+# Поиск всех записей 3C84
+records = find_records(source='3C84')
+for r in records:
+    print(f"{r['id']}: {r['date']} {r['azimuth']}")
+
+# Загрузка данных конкретной записи
+df, metadata = load_record('a1b2c3d4')
+print(df.head())
+📦 Модули пакета
+1. stellar_signal_finding.py
+Назначение: основной скрипт обработки данных.
+
+Входные данные:
+
+NetCDF файл с калиброванными данными (формат visualisation)
+
+Параметры усреднения: kt (время), kf (частота)
+
+Выходные данные:
+
+Массивы частот, FWHM (угл. сек), антенной температуры (К)
+
+Графики (отображаются на экране)
+
+Основные функции:
+
+Функция	Назначение
+remove_baseline_median()	Вычитание медианного базлайна
+remove_baseline_polynomial()	Вычитание полиномиального базлайна
+gaussian()	Гауссова функция
+robust_gaussian_fit_no_baseline()	Робастная аппроксимация гауссианой
+statistic_filter()	Итеративная статистическая фильтрация выбросов
+analyze_radio_signal()	Полный анализ сигнала
+Параметры обработки (в __main__):
+
+python
+dt = 0.014                    # исходное временное разрешение (сек)
+kf = 4                        # усреднение по частоте
+kt = 8                        # усреднение по времени
+SEARCH_WINDOW = 150           # окно поиска сигнала
+SNR_THRESHOLD = 3             # порог отношения сигнал/шум
+BASELINE_METHOD = 'median'    # метод вычитания фона
+Примечание: скрипт предназначен для запуска из IDE с ручной настройкой параметров.
+
+2. results_writer.py
+Назначение: сохранение результатов обработки.
+
+Функции:
+
+Функция	Параметры	Возвращает	Описание
+save_results()	source, date, azimuth, polarization, kt, kf, frequencies, fwhm_values, ta_values, processing_params, auto_overwrite	record_id или None	Сохраняет CSV и метаданные в SQLite
+Структура метаданных (SQLite):
+
+Таблица measurements:
+
+Колонка	Тип	Описание
+id	TEXT	Хэш (MD5, 8 символов)
+source	TEXT	3C84, 3C273, Moon, Sun
+date	TEXT	YYYY_MM_DD
+azimuth	TEXT	например, '07+00'
+polarization	TEXT	left, right
+kt	INTEGER	усреднение по времени
+kf	INTEGER	усреднение по частоте
+file_path	TEXT	путь к CSV файлу
+processing_params	TEXT	JSON строка параметров
+created_at	TEXT	ISO timestamp
+updated_at	TEXT	ISO timestamp
+Таблица annotations:
+
+Колонка	Тип	Описание
+id	INTEGER	автоинкремент
+measurement_id	TEXT	внешний ключ
+timestamp	TEXT	ISO timestamp
+note	TEXT	текст аннотации
+Структура CSV файла:
+
+csv
+freq_mhz,fwhm_arcsec,ta_kelvin
+8200.5,52.3,0.85
+8350.2,51.8,0.82
+...
+3. results_reader.py
+Назначение: поиск и загрузка сохранённых результатов.
+
+Функции:
+
+Функция	Параметры	Возвращает	Описание
+find_records()	source, date, azimuth, polarization, kt, kf, limit	list[dict]	Поиск записей по критериям
+list_all()	нет	list[dict]	Список всех записей
+get_metadata()	record_id	dict или None	Метаданные записи
+load_record()	record_id	(DataFrame, dict)	Данные + метаданные
+load_multiple()	record_ids	DataFrame	Объединение нескольких записей
+add_annotation()	record_id, note	bool	Добавить аннотацию
+get_annotations()	record_id (опционально)	list[dict]	Получить аннотации
+Пример использования:
+
+python
+from results_reader import find_records, load_record
+
+# Найти все записи для азимута 07+00
+records = find_records(azimuth='07+00')
+
+# Загрузить первую запись
+df, meta = load_record(records[0]['id'])
+
+# Добавить аннотацию
+add_annotation(records[0]['id'], 'Хорошее качество')
+4. results_plotter.py
+Назначение: построение графиков на основе сохранённых результатов.
+
+Функции:
+
+Функция	Параметры	Описание
+plot_fwhm_comparison()	record_ids, labels, title, figsize, show, save_path, dpi, auto_number, ask_save, base_name	Сравнение FWHM для нескольких записей
+plot_ta_comparison()	аналогично	Сравнение антенной температуры
+plot_combined_comparison()	аналогично	Два подграфика (FWHM + Ta)
+save_plot()	fig, filename, dpi, ask	Сохранение произвольного графика
+Параметры:
+
+auto_number=True — автоматическая нумерация файлов
+
+ask_save=True — запрос подтверждения сохранения после просмотра
+
+base_name — базовое имя файла (если не указан, используется значение по умолчанию)
+
+Порядок работы:
+
+Строится график
+
+График отображается в отдельном окне
+
+Пользователь закрывает окно
+
+Программа запрашивает подтверждение сохранения
+
+При согласии — сохранение с автоматическим номером
+
+5. interactive_plotter.py
+Назначение: интерактивный диалог для отбора данных и построения графиков.
+
+Диалог:
+
+text
+1. Выбор типа графика (FWHM / Ta / комбинированный)
+2. Выбор источника (3C84 / 3C273 / Луна / Солнце)
+3. Выбор режима сравнения:
+   a) по азимуту (фиксированные kt, kf)
+   b) по kt (фиксированные азимут, kf)
+   c) по kf (фиксированные азимут, kt)
+4. Ввод параметров в зависимости от режима
+5. Выбор конкретных значений
+6. Построение графика
+7. Запрос на сохранение
+Запуск:
+
+bash
+python interactive_plotter.py
+🗂️ Форматы данных
+Идентификатор записи (ID)
+python
+ID = MD5("{source}_{date}_{azimuth}_{polarization}_kt{kt}_kf{kf}")[:8]
+Пример:
+
+text
+Исходная строка: "3C84_2026_03_22_07+00_left_kt16_kf4"
+MD5: "a1b2c3d4e5f6..."
+ID: "a1b2c3d4"
+Имена файлов графиков
+Формат: {base_name}_{номер:02d}.png
+
+Примеры:
+
+3c84_combined_comparison_azimuth_01.png
+
+3c84_combined_comparison_kt_02.png
+
+3c84_fwhm_comparison_azimuth_03.png
+
+Параметры обработки (processing_params)
+json
+{
+  "dt_original_sec": 0.014,
+  "kt": 16,
+  "kf": 4,
+  "scale_coeff": 20.04,
+  "search_window": 150,
+  "snr_threshold": 3,
+  "baseline_method": "median",
+  "baseline_median_window": 51,
+  "signal_range_low": [610, 660],
+  "signal_range_high": [650, 710],
+  "known_pos_low_original": 636,
+  "known_pos_high_original": 685,
+  "sigma_threshold_low": 7,
+  "sigma_threshold_high": 5,
+  "statistic_filter_max_iter": 10
+}
+🔧 Конфигурация
+Пути к директориям
+В results_writer.py, results_reader.py, results_plotter.py:
+
+python
+RESULTS_BASE_DIR = Path(r"G:\Fast_acquisition_3_18\2026\Calibration\Stellar_calibration") / "results"
+При необходимости измените этот путь под вашу структуру.
+
+Параметры калибровки
+В stellar_signal_finding.py:
+
+python
+cal_storage = Path("G:/Fast_acquisition_3_18/2026/Calibration/Noise_gen")
+📊 Примеры использования
+Пример 1: Полный цикл обработки
+python
+# 1. Обработка наблюдений (в stellar_signal_finding.py)
+#    - Настроить параметры (primary_file, kt, kf, dt)
+#    - Запустить скрипт
+#    - Данные автоматически сохранятся в results/
+
+# 2. Просмотр результатов
+python interactive_plotter.py
+
+# 3. Программный анализ
+from results_reader import load_record, find_records
+
+records = find_records(source='3C84', azimuth='07+00')
+df, meta = load_record(records[0]['id'])
+
+# Вычисление среднего FWHM
+mean_fwhm = df['fwhm_arcsec'].mean()
+print(f"Средняя ширина ДН: {mean_fwhm:.2f} угл. сек")
+Пример 2: Сравнение разных азимутов
+python
+from results_reader import find_records, load_multiple
+from results_plotter import plot_combined_comparison
+
+# Находим записи для разных азимутов
+records = find_records(source='3C84', kt=16, kf=4)
+record_ids = [r['id'] for r in records]
+labels = [r['azimuth'] for r in records]
+
+# Строим график
+plot_combined_comparison(record_ids, labels=labels)
+Пример 3: Экспорт в CSV
+python
+from results_reader import find_records, load_record
+import pandas as pd
+
+records = find_records(source='3C84')
+all_data = []
+
+for r in records:
+    df, meta = load_record(r['id'])
+    df['azimuth'] = meta['azimuth']
+    df['date'] = meta['date']
+    df['kt'] = meta['kt']
+    df['kf'] = meta['kf']
+    all_data.append(df)
+
+result = pd.concat(all_data, ignore_index=True)
+result.to_csv('export_all_3c84.csv', index=False)
+⚠️ Известные ограничения
+Поляризация: в текущей версии поддерживается только 'left'. Для добавления 'right' требуется модификация кода.
+
+Источники: полная поддержка реализована только для 3C84. Для 3C273, Луны, Солнца требуется настройка параметров (положение пика, масштабные коэффициенты).
+
+Интерактивный режим: требует ручного закрытия окна графика для продолжения.
+
+Пути: при переносе на другой компьютер необходимо обновить пути к данным и калибровкам.
+
+🐛 Устранение неполадок
+Проблема	Решение
+ImportError: No module named 'results_reader'	Убедитесь, что все файлы находятся в одной директории
+График не отображается	Проверьте, что matplotlib установлен и бэкенд настроен (import matplotlib; matplotlib.use('TkAgg'))
+Ошибка при сохранении	Проверьте права на запись в директорию results/
+Нет данных при поиске	Проверьте, что source и другие параметры указаны верно (регистр важен)
+Дублирование записей	Используйте auto_overwrite=False и подтверждение перезаписи
+📝 Версии и совместимость
+Компонент	Версия	Примечание
+Python	3.9+	Рекомендуется 3.10
+numpy	1.21+
+scipy	1.7+
+matplotlib	3.4+
+pandas	1.3+
+xarray	0.20+	Для работы с NetCDF
+👨‍💻 Разработка и поддержка
+Автор: Radiometer_3_18 Team
+Дата создания: 2026-04-25
+Последнее обновление: 2026-05-12
+
+Планируемые улучшения:
+
+Поддержка правой поляризации
+
+Добавление источника 3C273
+
+Автоматическая калибровка потока в Яны
+
+Экспорт в LaTeX для статей
+
+Пакетная обработка нескольких файлов
+

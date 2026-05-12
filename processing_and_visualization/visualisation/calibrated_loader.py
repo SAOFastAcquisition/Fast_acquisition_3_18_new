@@ -4,7 +4,7 @@ calibrated_loader.py - загрузка данных с опциональной
 from pathlib import Path
 import numpy as np
 import xarray as xr
-from data_loader import DataLoader
+from processing_and_visualization.visualisation.data_loader import DataLoader
 
 import sys
 sys.path.insert(0, str(Path(__file__).parent.parent))

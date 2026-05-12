@@ -5,71 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b2443beb-9ecb-4b27-82e4-5c0b479108cf" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/Radiometer_3_18_new.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/parsing/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/parsing/requirements.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/parsing/servise/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/parsing/servise/check_frame.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/parsing/servise/check_time.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/parsing/servise/diagnostics_ds.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/parsing/servise/gz_packed.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/parsing/servise/spectrum_assembler_old.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/parsing/servise/symple_viz.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/parsing/servise/symple_viz1.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/parsing/servise/xarray_exporter_chanks.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/parsing/src/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/parsing/src/example_usage.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/parsing/src/frame_parser.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/parsing/src/polarization_handler.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/parsing/src/process_radiometer_data.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/parsing/src/radio_constants.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/parsing/src/spectrum_assembler.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/parsing/src/xarray_exporter.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/calibration/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/calibration/common/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/calibration/common/calibration_provider.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/calibration/common/test_moon_provider.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/calibration/moon_calibration/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/calibration/moon_calibration/moon_spectrum_analysis.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/calibration/moon_calibration/service/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/calibration/moon_calibration/service/analyze_filtering.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/calibration/moon_calibration/visualize_moon_response.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/calibration/ng_calibration/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/calibration/ng_calibration/calibration_analyzer.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/calibration/ng_calibration/calibration_storage.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/calibration/ng_calibration/config/forbidden_intervals/intervals_registry.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/calibration/ng_calibration/config/forbidden_intervals/intervals_v1_2026.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/calibration/ng_calibration/forbidden_intervals.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/calibration/ng_calibration/manage_calibrations.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/calibration/ng_calibration/noise_gen_calibration.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/diagnostic/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/diagnostic/diagnostic_dyn_spectrum_ch_5_6.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/diagnostic/plot_dynamic_separate.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/diagnostic/plot_dynamic_simple.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/diagnostic/test_input_spectra.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/diagnostic/test_package.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/diagnostic/viz_dynamic.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/visualisation/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/visualisation/calibrated_loader.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/visualisation/compute_shift.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/visualisation/data_loader.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/visualisation/frequency_calculator.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/visualisation/masks.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/visualisation/plot_dynamic_interactive.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/visualisation/plot_scan_spectra.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/visualisation/plotly_scan_spectra.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/visualisation/region_selector.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/visualisation/resolution_reduser.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/visualisation/slice_extractor.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/visualisation/test_calibrated_loader.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/processing_and_visualization/visualisation/visualizer.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/processing_and_visualization/calibration/stellar_calibration/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/processing_and_visualization/calibration/stellar_calibration/interactive_plotter.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/processing_and_visualization/calibration/stellar_calibration/read.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/processing_and_visualization/calibration/stellar_calibration/results_plotter.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/processing_and_visualization/calibration/stellar_calibration/results_reader.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/processing_and_visualization/calibration/stellar_calibration/results_writer.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/processing_and_visualization/calibration/stellar_calibration/stellar_signal_finding.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/processing_and_visualization/visualisation/calibrated_loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/processing_and_visualization/visualisation/calibrated_loader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/processing_and_visualization/visualisation/plotly_scan_spectra.py" beforeDir="false" afterPath="$PROJECT_DIR$/processing_and_visualization/visualisation/plotly_scan_spectra.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -110,6 +55,7 @@
     "Python.example_usage.executor": "Run",
     "Python.frequency_calculator.executor": "Run",
     "Python.gz_packed.executor": "Run",
+    "Python.interactive_plotter.executor": "Run",
     "Python.moon_spectrum_analysis.executor": "Run",
     "Python.noise_gen_calibration.executor": "Run",
     "Python.plot_dynamic_interactive.executor": "Run",
@@ -118,8 +64,11 @@
     "Python.plot_scan_spectra.executor": "Run",
     "Python.plotly_scan_spectra.executor": "Run",
     "Python.region_selector.executor": "Run",
-    "Python.resolution_reduser.executor": "Run",
+    "Python.resolution_reduser.executor": "Debug",
+    "Python.results_plotter.executor": "Run",
+    "Python.results_reader.executor": "Run",
     "Python.slice_extractor.executor": "Run",
+    "Python.stellar_signal_finding.executor": "Run",
     "Python.symple_viz.executor": "Run",
     "Python.symple_viz1.executor": "Run",
     "Python.test_input_spectra.executor": "Run",
@@ -132,12 +81,14 @@
     "Python.viz_spectra.executor": "Run",
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "last_opened_file_path": "E:/Python_Projects/Radiometer_3_18_new/servise/storage/src_var2",
+    "ignore.virus.scanning.warn.message": "true",
+    "last_opened_file_path": "E:/Python_Projects/Radiometer_3_18_new/processing_and_visualization/calibration/stellar_calibration",
     "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="E:\Python_Projects\Radiometer_3_18_new\processing_and_visualization\calibration\stellar_calibration" />
       <recent name="E:\Python_Projects\Radiometer_3_18_new\servise\storage\src_var2" />
       <recent name="E:\Python_Projects\Radiometer_3_18_new\servise" />
       <recent name="E:\Python_Projects\Radiometer_3_18_new\data\2026_02_27test" />
@@ -149,8 +100,8 @@
       <recent name="E:\Python_Projects\Radiometer_3_18_new\examples" />
     </key>
   </component>
-  <component name="RunManager" selected="Python.plotly_scan_spectra">
-    <configuration name="compute_shift" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+  <component name="RunManager" selected="Python.interactive_plotter">
+    <configuration name="interactive_plotter" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="Radiometer_3_18_new" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -159,11 +110,11 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/processing_and_visualization/visualisation" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/processing_and_visualization/calibration/stellar_calibration" />
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/processing_and_visualization/visualisation/compute_shift.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/processing_and_visualization/calibration/stellar_calibration/interactive_plotter.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
@@ -194,50 +145,6 @@
       <option name="INPUT_FILE" value="" />
       <method v="2" />
     </configuration>
-    <configuration name="moon_spectrum_analysis" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
-      <module name="Radiometer_3_18_new" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <envs>
-        <env name="PYTHONUNBUFFERED" value="1" />
-      </envs>
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/processing_and_visualization/calibration/moon_calibration" />
-      <option name="IS_MODULE_SDK" value="true" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/processing_and_visualization/calibration/moon_calibration/moon_spectrum_analysis.py" />
-      <option name="PARAMETERS" value="" />
-      <option name="SHOW_COMMAND_LINE" value="false" />
-      <option name="EMULATE_TERMINAL" value="false" />
-      <option name="MODULE_MODE" value="false" />
-      <option name="REDIRECT_INPUT" value="false" />
-      <option name="INPUT_FILE" value="" />
-      <method v="2" />
-    </configuration>
-    <configuration name="plot_scan_spectra" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
-      <module name="Radiometer_3_18_new" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <envs>
-        <env name="PYTHONUNBUFFERED" value="1" />
-      </envs>
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/processing_and_visualization/visualisation" />
-      <option name="IS_MODULE_SDK" value="true" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/processing_and_visualization/visualisation/plot_scan_spectra.py" />
-      <option name="PARAMETERS" value="" />
-      <option name="SHOW_COMMAND_LINE" value="false" />
-      <option name="EMULATE_TERMINAL" value="false" />
-      <option name="MODULE_MODE" value="false" />
-      <option name="REDIRECT_INPUT" value="false" />
-      <option name="INPUT_FILE" value="" />
-      <method v="2" />
-    </configuration>
     <configuration name="plotly_scan_spectra" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="Radiometer_3_18_new" />
       <option name="ENV_FILES" value="" />
@@ -260,7 +167,7 @@
       <option name="INPUT_FILE" value="" />
       <method v="2" />
     </configuration>
-    <configuration name="visualizer" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+    <configuration name="results_plotter" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="Radiometer_3_18_new" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -269,11 +176,55 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/processing_and_visualization/visualisation" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/processing_and_visualization/calibration/stellar_calibration" />
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/processing_and_visualization/visualisation/visualizer.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/processing_and_visualization/calibration/stellar_calibration/results_plotter.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="results_reader" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="Radiometer_3_18_new" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/processing_and_visualization/calibration/stellar_calibration" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/processing_and_visualization/calibration/stellar_calibration/results_reader.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="stellar_signal_finding" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="Radiometer_3_18_new" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/processing_and_visualization/calibration/stellar_calibration" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/processing_and_visualization/calibration/stellar_calibration/stellar_signal_finding.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
@@ -284,11 +235,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Python.interactive_plotter" />
+        <item itemvalue="Python.results_plotter" />
+        <item itemvalue="Python.stellar_signal_finding" />
+        <item itemvalue="Python.results_reader" />
         <item itemvalue="Python.plotly_scan_spectra" />
-        <item itemvalue="Python.visualizer" />
-        <item itemvalue="Python.compute_shift" />
-        <item itemvalue="Python.plot_scan_spectra" />
-        <item itemvalue="Python.moon_spectrum_analysis" />
       </list>
     </recent_temporary>
   </component>
@@ -327,6 +278,16 @@
           <url>file://$PROJECT_DIR$/processing_and_visualization/slice_extractor.py</url>
           <line>337</line>
           <option name="timeStamp" value="5" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/processing_and_visualization/calibration/stellar_calibration/stellar_signal_finding.py</url>
+          <line>346</line>
+          <option name="timeStamp" value="8" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/processing_and_visualization/calibration/stellar_calibration/stellar_signal_finding.py</url>
+          <line>338</line>
+          <option name="timeStamp" value="15" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

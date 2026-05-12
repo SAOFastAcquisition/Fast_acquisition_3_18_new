@@ -1025,8 +1025,8 @@ class PlotlySpectraScanner:
 
 
 if __name__ == "__main__":
-    measure_kind = 'moon'
-    primary_file = '2026-03-19+00'
+    measure_kind = '_3C84'
+    primary_file = '2026-03-22_05+08'
     date = primary_file[:10].replace("-", "_", 2)
 
     data_path = Path(f"G:/Fast_acquisition_3_18/2026/Converted_data_3_18/{date}{measure_kind}_conv/{primary_file}.nc")
